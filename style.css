@@ -1,0 +1,618 @@
+
+/* CONFIGURAÇÕES GERAIS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: 'Cormorant Garamond', serif;
+}
+
+/* FUNDO LISTRADO */
+
+.fundo-listrado {
+    position: fixed;
+    inset: 0;
+
+    background: repeating-linear-gradient(
+        to right,
+        #4D104A 0px,
+        #4D104A 18px,
+        #EFDEF9 18px,
+        #EFDEF9 36px
+    );
+
+    z-index: -1;
+}
+
+/* CONTEÚDO CENTRAL */
+
+.container {
+    width: 90%;
+    max-width: 480px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+    padding: 30px 20px;
+
+    animation: aparecer 1.2s ease;
+
+    transition: opacity 0.7s ease;
+}
+
+/* PRESENTE */
+/* PRESENTE */
+
+.presente {
+    width: 280px;
+    height: 280px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin-bottom: 20px;
+
+    animation: flutuar 3s ease-in-out infinite;
+
+    filter: drop-shadow(0 10px 12px #21051f44);
+
+    transition: transform 0.4s ease;
+}
+
+/* IMAGEM DO PRESENTE */
+
+.imagem-presente {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    cursor: pointer;
+
+    transition: transform 0.4s ease;
+}
+
+.presente:hover .imagem-presente {
+    transform: scale(1.07) rotate(-3deg);
+}
+
+/* ANIMAÇÃO DE FLUTUAÇÃO */
+
+@keyframes flutuar {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 480px) {
+
+    .presente {
+        width: 230px;
+        height: 230px;
+    }
+
+}
+
+/* MENSAGEM */
+
+.caixa-mensagem {
+    padding: 10px 26px;
+
+    color: #4D104A;
+    background: #EFDEF9;
+
+    border: 1px solid #ffffff;
+
+    box-shadow: 0 5px 15px #21051f44;
+
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+
+    font-size: 22px;
+    letter-spacing: 0.5px;
+}
+
+/* INSTRUÇÃO */
+
+.instrucao {
+    margin-top: 18px;
+
+    color: white;
+
+    font-size: 19px;
+    letter-spacing: 1px;
+
+    font-style: italic;
+}
+
+/* BOTÃO */
+
+.botao-abrir {
+    margin-top: 10px;
+
+    padding: 9px 24px;
+
+    background: #EFDEF9;
+    color: #4D104A;
+
+    border: 1px solid white;
+
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: 22px;
+    font-style: italic;
+
+    cursor: pointer;
+
+    box-shadow: 0 4px 12px #21051f44;
+
+    transition: all 0.3s ease;
+}
+
+.botao-abrir:hover {
+    background: #4D104A;
+    color: #EFDEF9;
+
+    transform: translateY(-4px);
+
+    box-shadow: 0 7px 15px #21051f55;
+}
+
+/* DESAPARECIMENTO DO CONTEÚDO */
+
+.container.saindo {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* FUMAÇA */
+
+.fumaça {
+    position: fixed;
+    inset: 0;
+
+    pointer-events: none;
+    overflow: hidden;
+
+    z-index: 5;
+}
+
+.particula {
+    position: absolute;
+
+    width: var(--tamanho);
+    height: var(--tamanho);
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        #EFDEF9 0%,
+        #D6B1E6 35%,
+        #A77ACB 65%,
+        transparent 100%
+    );
+
+    filter: blur(7px);
+
+    opacity: 0;
+
+    animation: fumaçaSubir 1.7s ease-out forwards;
+}
+
+@keyframes fumaçaSubir {
+
+    0% {
+        opacity: 0;
+        transform: translate(0, 15px) scale(0.3);
+    }
+
+    25% {
+        opacity: 0.85;
+    }
+
+    65% {
+        opacity: 0.65;
+    }
+
+    100% {
+        opacity: 0;
+        transform:
+            translate(var(--movimento), -150px)
+            scale(3.5);
+    }
+}
+
+/* ENTRADA */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* CELULARES */
+
+@media (max-width: 480px) {
+
+    .presente {
+        font-size: 95px;
+    }
+
+    .caixa-mensagem {
+        font-size: 21px;
+        padding: 10px 20px;
+    }
+
+    .botao-abrir {
+        font-size: 19px;
+    }
+}
+
+/* ==================================
+   CONTADOR VINTAGE COM RENDA
+================================== */
+
+.counter-page {
+    width: 100%;
+    height: 100%;
+    padding: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #e8d9ef;
+    overflow: hidden;
+}
+
+.lace-border {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 25px 12px 18px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background: #f8eee5;
+
+    border: 5px dotted #d6b9d5;
+    outline: 2px solid #f8eee5;
+    outline-offset: -9px;
+
+    box-shadow: inset 0 0 0 2px #e5cee2;
+}
+
+/* DETALHE SUPERIOR */
+
+.counter-heading {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(17px, 2.7vw, 27px);
+
+    color: #795681;
+
+    margin-bottom: 7px;
+}
+
+/* LACINHO */
+
+.counter-bow {
+    font-size: 30px;
+    color: #a978a6;
+    line-height: 1;
+
+    margin-bottom: 5px;
+}
+
+/* MOLDURA DOS NÚMEROS */
+
+.counter-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+
+    padding: 10px 12px;
+
+    background: #e4c9e4;
+
+    border: 2px solid #c5a0ca;
+    border-radius: 13px;
+
+    box-shadow:
+        inset 0 0 0 3px #f6e8f2,
+        0 3px 7px rgba(100, 65, 110, .15);
+}
+
+/* QUADRADINHOS */
+
+.number-cell {
+    width: clamp(34px, 5vw, 52px);
+    height: clamp(42px, 6vw, 62px);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #fff8ef;
+
+    border: 1px solid #d6b9d5;
+    border-radius: 5px;
+
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(27px, 4.5vw, 43px);
+
+    color: #65416e;
+
+    box-shadow: 0 2px 4px rgba(80, 50, 90, .12);
+}
+
+/* DIAS */
+
+.days-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+
+    font-size: clamp(19px, 2.8vw, 27px);
+
+    color: #76517d;
+
+    margin-top: 5px;
+}
+
+/* NOMES COM DIVISÃO */
+
+.name-divider {
+    width: 90%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    margin-top: 8px;
+}
+
+.name-divider span {
+    flex: 1;
+    height: 1px;
+    background: #c5a1c9;
+}
+
+.name-divider p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+
+    font-size: clamp(21px, 3.5vw, 34px);
+
+    color: #795681;
+    white-space: nowrap;
+}
+
+/* CORAÇÃO DIVISOR */
+
+.heart-divider {
+    color: #a779a8;
+    font-size: 19px;
+    margin: 3px 0 7px;
+}
+
+/* MENSAGEM */
+
+.counter-message {
+    max-width: 95%;
+
+    text-align: center;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+
+    font-size: clamp(12px, 1.8vw, 17px);
+    line-height: 1.25;
+
+    color: #795d7d;
+}
+
+/* DATA */
+
+.since-date {
+    margin-top: 12px;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+
+    font-size: clamp(11px, 1.6vw, 15px);
+
+    color: #8b6c8c;
+}
+
+/* RESPONSIVIDADE */
+
+@media(max-width: 600px) {
+
+    .lace-border {
+        padding: 20px 8px;
+    }
+
+    .counter-box {
+        gap: 4px;
+        padding: 8px;
+    }
+
+}
+
+/* CARTA ABRINDO CORRETAMENTE */
+
+.letter-scene {
+    overflow: visible !important;
+}
+
+.envelope {
+    overflow: visible !important;
+}
+
+.envelope .letter {
+    top: 5%;
+    left: 5%;
+    width: 90%;
+    height: 90%;
+
+    z-index: 3;
+    overflow: visible;
+
+    background: #fff8ed;
+}
+
+.envelope.open .letter {
+    z-index: 7;
+
+    transform: translateY(12%);
+    height: 150%;
+
+    transition:
+        transform 1.3s ease,
+        height 1.3s ease;
+
+    transition-delay: .5s;
+}
+
+.envelope.open .envelope-front {
+    z-index: 4;
+}
+
+.envelope.open .envelope-flap {
+    z-index: 1;
+}
+
+.letter-content {
+    position: relative;
+    z-index: 8;
+
+    padding: 10% 7%;
+}
+
+.letter-content p {
+    line-height: 1.5;
+    font-size: clamp(13px, 1.9vw, 19px);
+}
+
+
+/* AJUSTE PARA MOSTRAR AS 6 MENSAGENS */
+
+.phone-frame {
+    width: 78%;
+    max-width: 260px;
+    padding: 13px 6px 6px;
+    border-width: 5px;
+}
+
+/* CABEÇALHO MAIS COMPACTO */
+
+.phone-top {
+    padding: 0 8px 5px;
+    font-size: 8px;
+}
+
+.chat-header {
+    min-height: 36px;
+    padding: 5px 7px;
+    gap: 6px;
+}
+
+.chat-avatar {
+    width: 23px;
+    height: 23px;
+    font-size: 12px;
+}
+
+.chat-contact strong {
+    font-size: 10px;
+}
+
+.chat-contact small {
+    font-size: 8px;
+}
+
+/* ÁREA DAS MENSAGENS */
+
+.chat-messages {
+    padding: 6px 6px;
+    gap: 3px;
+    justify-content: space-between;
+}
+
+/* DATA MENOR */
+
+.chat-date {
+    font-size: 8px;
+    padding: 3px 8px;
+    margin-bottom: 2px;
+}
+
+/* BALÕES MENORES */
+
+.chat-bubble {
+    max-width: 78%;
+    padding: 5px 7px 3px;
+    font-size: 9px;
+    line-height: 1.2;
+    border-radius: 9px;
+}
+
+.chat-bubble small {
+    font-size: 7px;
+    margin-top: 2px;
+}
+
+.chat-bubble.emoji-bubble {
+    font-size: 14px;
+    min-width: 25px;
+    padding: 4px 7px;
+}
+
+/* CAMPO INFERIOR */
+
+.chat-input {
+    padding: 5px 4px 2px;
+    gap: 5px;
+    font-size: 9px;
+}
+
+.chat-input div {
+    padding: 5px 8px;
+    font-size: 8px;
+}

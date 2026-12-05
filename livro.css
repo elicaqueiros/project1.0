@@ -1,0 +1,2625 @@
+/* =========================================
+   CONFIGURAÇÕES GERAIS
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #e8d9ef;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+}
+
+.scene {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 25px 12px;
+    gap: 25px;
+}
+
+
+/* =========================================
+   LIVRO
+========================================= */
+
+.book {
+    position: relative;
+    width: min(900px, 94vw);
+    height: min(570px, 68vh);
+    min-height: 380px;
+    display: flex;
+    perspective: 2000px;
+    box-shadow: 0 18px 40px rgba(70, 35, 80, .18);
+    background: #f8eee5;
+}
+
+
+/* =========================================
+   PÁGINAS INTERNAS
+========================================= */
+
+.pages {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    background: #f8eee5;
+    opacity: 1;
+    transition: opacity .5s ease;
+    z-index: 1;
+}
+
+.page {
+    width: 50%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.left-page {
+    background: #e8d9ef;
+    border-right: 2px solid #c4a3ce;
+}
+
+.right-page {
+    background: #f8eee5;
+}
+
+
+/* =========================================
+   CAPA
+========================================= */
+
+.cover {
+    position: absolute;
+    top: 0;
+    left: 25%;
+    width: 50%;
+    height: 100%;
+    z-index: 5;
+    background: linear-gradient(
+        135deg,
+        #613b70,
+        #4b285b 60%,
+        #392044
+    );
+    border: 2px solid #765285;
+    border-radius: 5px 8px 8px 5px;
+    transform-origin: left center;
+    transform: rotateY(0deg);
+    transition: transform 1.8s cubic-bezier(.65, 0, .25, 1);
+    backface-visibility: hidden;
+    overflow: hidden;
+}
+
+/* LOMBADA */
+
+.cover-spine {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 22px;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        #351c40,
+        #765286,
+        #4a2858
+    );
+    border-right: 1px solid #9c7eaa;
+}
+
+/* CAPA - TEXTOS */
+
+.cover-content {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    padding: 7% 9%;
+    color: #eadcf0;
+}
+
+.cover-top,
+.cover-bottom {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(20px, 3vw, 34px);
+    line-height: 1.15;
+}
+
+.cover-top {
+    margin-left: 12%;
+    margin-bottom: 3%;
+}
+
+.cover-bottom {
+    text-align: right;
+    margin-top: 3%;
+}
+
+/* FOTO DA CAPA */
+
+.photo-frame {
+    width: 58%;
+    height: 43%;
+    margin: auto;
+    padding: 7px;
+    background: #f7eee9;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, .2);
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%);
+}
+
+/* DETALHES */
+
+.heart,
+.star {
+    position: absolute;
+    color: #d9c1e2;
+    font-family: Georgia, serif;
+}
+
+.heart {
+    font-size: clamp(23px, 4vw, 38px);
+}
+
+.star {
+    font-size: clamp(25px, 4vw, 40px);
+}
+
+.heart-one {
+    left: 5%;
+    top: 29%;
+}
+
+.star-one {
+    right: 5%;
+    top: 27%;
+}
+
+.star-two {
+    left: 5%;
+    bottom: 23%;
+}
+
+.heart-two {
+    right: 5%;
+    bottom: 29%;
+}
+
+/* UM ANO DE NÓS */
+
+.anniversary {
+    position: absolute;
+    bottom: 5%;
+    right: 8%;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(17px, 2.5vw, 25px);
+    letter-spacing: 1px;
+    color: #eadcf0;
+}
+
+
+/* CAPA ABERTA */
+
+.book.opened .cover {
+    transform: rotateY(-180deg);
+    pointer-events: none;
+}
+
+
+/* =========================================
+   BOTÕES
+========================================= */
+
+.book-controls {
+    width: min(900px, 94vw);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 48px;
+}
+
+.nav-button {
+    border: 1px solid #9b78a7;
+    background: #684477;
+    color: #fff7ff;
+    padding: 11px 24px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 18px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.nav-button:hover {
+    background: #482955;
+    transform: translateY(-3px);
+}
+
+.nav-button:disabled {
+    opacity: .45;
+    cursor: default;
+    transform: none;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.navigation {
+    display: none;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.navigation.visible {
+    display: flex;
+}
+
+
+/* =========================================
+   CARTINHA
+========================================= */
+
+.letter-scene {
+    width: 100%;
+    height: 100%;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #e8d9ef;
+    overflow: visible;
+}
+
+.letter-label {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(13px, 2vw, 20px);
+    color: #745281;
+    margin-bottom: 22px;
+}
+
+
+/* ENVELOPE */
+
+.envelope {
+    position: relative;
+    width: 76%;
+    height: 42%;
+    min-height: 145px;
+    background: #573260;
+    box-shadow: 0 12px 20px rgba(55,25,65,.2);
+    perspective: 900px;
+    flex-shrink: 0;
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: #573260;
+    z-index: 1;
+}
+
+
+/* FOLHA */
+
+.letter {
+    position: absolute;
+    top: 5%;
+    left: 5%;
+    width: 90%;
+    height: 90%;
+    background: #fff8ed;
+    z-index: 3;
+    overflow: hidden;
+    transition: transform 1.3s ease, height 1.3s ease;
+}
+
+.letter-content {
+    position: relative;
+    padding: 9% 8%;
+    text-align: center;
+    color: #65456e;
+    font-family: 'Cormorant Garamond', serif;
+}
+
+.letter-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(16px, 2.5vw, 25px);
+    font-weight: 400;
+    margin-bottom: 12px;
+}
+
+.letter-content p {
+    font-size: clamp(12px, 1.8vw, 18px);
+    line-height: 1.4;
+}
+
+.signature {
+    margin-top: 13px;
+    font-style: italic;
+}
+
+
+/* FRENTE DO ENVELOPE */
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    background: #70477d;
+    clip-path: polygon(
+        0 100%,
+        0 35%,
+        50% 75%,
+        100% 35%,
+        100% 100%
+    );
+}
+
+
+/* ABA */
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 75%;
+    background: #80578c;
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        50% 100%
+    );
+    transform-origin: top center;
+    transition: transform 1s ease;
+    z-index: 5;
+}
+
+
+/* CORAÇÃO DO ENVELOPE */
+
+.envelope-heart {
+    position: absolute;
+    z-index: 6;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 28px;
+    color: #f3dce9;
+    transition: opacity .3s;
+}
+
+
+/* ENVELOPE ABERTO */
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope.open .letter {
+    transform: translateY(12%);
+    height: 150%;
+    z-index: 7;
+    overflow: visible;
+    transition-delay: .5s;
+}
+
+.envelope.open .envelope-heart {
+    opacity: 0;
+}
+
+
+/* BOTÃO DA CARTA */
+
+.envelope-button {
+    margin-top: 22px;
+    padding: 9px 20px;
+    border: 1px solid #9674a3;
+    background: #674475;
+    color: #fff5ff;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 17px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.envelope-button:hover {
+    background: #43284f;
+    transform: translateY(-3px);
+}
+
+.envelope-button:disabled {
+    opacity: .6;
+    cursor: default;
+}
+
+
+/* =========================================
+   CONTADOR VINTAGE
+========================================= */
+
+.counter-page {
+    width: 100%;
+    height: 100%;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e8d9ef;
+    overflow: hidden;
+}
+
+.lace-border {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 25px 12px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #f8eee5;
+    border: 5px dotted #d6b9d5;
+    outline: 2px solid #f8eee5;
+    outline-offset: -9px;
+    box-shadow: inset 0 0 0 2px #e5cee2;
+}
+
+.counter-heading {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(17px, 2.7vw, 27px);
+    color: #795681;
+    margin-bottom: 7px;
+}
+
+.counter-bow {
+    font-size: 30px;
+    color: #a978a6;
+    line-height: 1;
+    margin-bottom: 5px;
+}
+
+.counter-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 10px 12px;
+    background: #e4c9e4;
+    border: 2px solid #c5a0ca;
+    border-radius: 13px;
+    box-shadow:
+        inset 0 0 0 3px #f6e8f2,
+        0 3px 7px rgba(100, 65, 110, .15);
+}
+
+.number-cell {
+    width: clamp(34px, 5vw, 52px);
+    height: clamp(42px, 6vw, 62px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff8ef;
+    border: 1px solid #d6b9d5;
+    border-radius: 5px;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(27px, 4.5vw, 43px);
+    color: #65416e;
+    box-shadow: 0 2px 4px rgba(80, 50, 90, .12);
+}
+
+.days-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(19px, 2.8vw, 27px);
+    color: #76517d;
+    margin-top: 5px;
+}
+
+.name-divider {
+    width: 90%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.name-divider span {
+    flex: 1;
+    height: 1px;
+    background: #c5a1c9;
+}
+
+.name-divider p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(21px, 3.5vw, 34px);
+    color: #795681;
+    white-space: nowrap;
+}
+
+.heart-divider {
+    color: #a779a8;
+    font-size: 19px;
+    margin: 3px 0 7px;
+}
+
+.counter-message {
+    max-width: 95%;
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(12px, 1.8vw, 17px);
+    line-height: 1.25;
+    color: #795d7d;
+}
+
+.since-date {
+    margin-top: 12px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(11px, 1.6vw, 15px);
+    color: #8b6c8c;
+}
+
+
+/* =========================================
+   PÁGINAS EXTRAS
+========================================= */
+
+.page-content {
+    width: 100%;
+    height: 100%;
+    padding: 12% 9%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: #f8eee5;
+    color: #694675;
+}
+
+.page-content .small-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 17px;
+    margin-bottom: 20px;
+}
+
+.page-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(20px, 3vw, 32px);
+    font-weight: 400;
+    margin-bottom: 18px;
+}
+
+.page-content p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(15px, 2vw, 21px);
+    line-height: 1.5;
+}
+
+.page-content .decoration {
+    font-size: 27px;
+    margin-top: 25px;
+    color: #a47eae;
+}
+
+
+/* =========================================
+   ANIMAÇÃO DE VIRAR PÁGINA
+========================================= */
+
+.book.page-turning .pages {
+    animation: pageChange .55s ease;
+}
+
+@keyframes pageChange {
+
+    0% {
+        transform: perspective(1000px) rotateY(0);
+        opacity: 1;
+    }
+
+    45% {
+        transform: perspective(1000px) rotateY(-5deg);
+        opacity: .55;
+    }
+
+    100% {
+        transform: perspective(1000px) rotateY(0);
+        opacity: 1;
+    }
+
+}
+
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media(max-width: 600px) {
+
+    .scene {
+        gap: 18px;
+    }
+
+    .book {
+        width: 96vw;
+        height: 65vh;
+        min-height: 350px;
+    }
+
+    .cover-content {
+        padding: 12px;
+    }
+
+    .letter-scene {
+        padding: 8px;
+    }
+
+    .envelope {
+        width: 85%;
+    }
+
+    .letter-content {
+        padding: 9% 6%;
+    }
+
+    .letter-content p {
+        font-size: 12px;
+    }
+
+    .counter-page {
+        padding: 7px;
+    }
+
+    .lace-border {
+        padding: 15px 6px;
+    }
+
+    .counter-box {
+        gap: 3px;
+        padding: 7px;
+    }
+
+    .number-cell {
+        width: 30px;
+        height: 39px;
+        font-size: 27px;
+    }
+
+    .name-divider {
+        gap: 4px;
+    }
+
+    .name-divider p {
+        font-size: 19px;
+    }
+
+    .counter-message {
+        font-size: 12px;
+    }
+
+    .since-date {
+        font-size: 10px;
+    }
+
+    .navigation {
+        gap: 7px;
+    }
+
+    .nav-button {
+        padding: 9px 13px;
+        font-size: 15px;
+    }
+
+}
+
+
+/* BOTÃO SEM FICAR POR CIMA DA CARTA */
+
+.letter-scene {
+    overflow: visible !important;
+    position: relative;
+}
+
+.envelope-button {
+    position: relative;
+    z-index: 10;
+    flex-shrink: 0;
+    margin-top: 22px;
+}
+
+/* Quando o envelope abrir, dar espaço para a folha */
+
+.envelope.open + .envelope-button {
+    margin-top: 115px;
+}
+
+/* Evitar que o texto seja cortado */
+
+.letter-content {
+    overflow: visible;
+}
+
+
+/* =====================================
+   ESCONDER AS PÁGINAS ANTES DE ABRIR
+===================================== */
+
+/* Livro fechado: somente a capa aparece */
+
+.book:not(.opened) .pages {
+    visibility: hidden;
+    opacity: 0;
+}
+
+/* Livro aberto: mostrar as páginas */
+
+.book.opened .pages {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity .5s ease;
+}
+
+
+/* Evitar que as páginas apareçam pelas laterais */
+
+.book {
+    isolation: isolate;
+}
+
+
+/* =====================================
+   PALETA TOTALMENTE ROXA
+===================================== */
+
+.book,
+.pages,
+.page,
+.left-page,
+.right-page {
+    background-color: #e8d9ef !important;
+}
+
+/* Fundo das páginas internas */
+
+.right-page,
+.left-page,
+.page-content {
+    background: #e8d9ef !important;
+}
+
+/* Carta */
+
+.letter {
+    background: #f0e5f3 !important;
+}
+
+.letter-content {
+    background: #f0e5f3 !important;
+    color: #65416e !important;
+}
+
+/* Contador */
+
+.counter-page {
+    background: #e8d9ef !important;
+}
+
+.lace-border {
+    background: #e5d1eb !important;
+    border-color: #bd96cb !important;
+    outline-color: #e5d1eb !important;
+}
+
+/* Quadradinhos */
+
+.number-cell {
+    background: #f2e8f5 !important;
+    border-color: #bd96cb !important;
+}
+
+/* Envelope */
+
+.envelope-back {
+    background: #573260 !important;
+}
+
+.envelope-front {
+    background: #70477d !important;
+}
+
+.envelope-flap {
+    background: #80578c !important;
+}
+
+/* Fundo geral */
+
+body {
+    background: #e8d9ef !important;
+}
+
+
+/* =========================================
+   LINHA DO TEMPO — NOSSOS MARCOS
+========================================= */
+
+.history-page {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    padding: 25px 18px 15px;
+    background: #e8d9ef !important;
+    color: #171717;
+}
+
+/* TÍTULO DA PRIMEIRA PÁGINA */
+
+.history-title {
+    display: none;
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(23px, 3vw, 32px);
+    letter-spacing: 1px;
+    color: #292020;
+    margin: 0 auto 20px;
+}
+
+.history-page.first-history-page .history-title {
+    display: block;
+}
+
+.history-decoration {
+    display: none;
+}
+
+/* ÁREA DA LINHA DO TEMPO */
+
+.history-layout {
+    position: relative;
+    width: 100%;
+    height: calc(100% - 35px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+    gap: 5px;
+}
+
+/* FITA VERMELHA RETA */
+
+.history-ribbon {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 35px;
+    height: 100%;
+    z-index: 0;
+    overflow: visible;
+}
+
+.history-ribbon path {
+    d: path("M 200 0 L 200 500");
+    stroke: #b52e43;
+    stroke-width: 9;
+    stroke-linecap: round;
+}
+
+.history-ribbon path + path {
+    stroke: #e68a98;
+    stroke-width: 3;
+}
+
+/* CADA ACONTECIMENTO */
+
+.history-event {
+    position: relative;
+    z-index: 2;
+    width: 47%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5px 8px;
+    background: transparent;
+}
+
+/* ALTERNÂNCIA DOS LADOS */
+
+.history-event:nth-of-type(odd) {
+    align-self: flex-start;
+    text-align: right;
+    align-items: flex-end;
+    margin-right: 53%;
+}
+
+.history-event:nth-of-type(even) {
+    align-self: flex-end;
+    text-align: left;
+    align-items: flex-start;
+    margin-left: 53%;
+}
+
+/* CORAÇÕES COM AS DATAS */
+
+.history-heart {
+    position: absolute;
+    top: 50%;
+    width: 65px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translateY(-50%);
+    background: #b52e43;
+    clip-path: path(
+        "M32 55 C25 48 2 32 2 17 C2 0 23 -4 32 12 C42 -4 63 0 63 17 C63 32 40 48 32 55 Z"
+    );
+    color: rgb(253, 190, 255);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.history-event:nth-of-type(odd) .history-heart {
+    right: -74px;
+}
+
+.history-event:nth-of-type(even) .history-heart {
+    left: -74px;
+}
+
+/* TEXTO DAS DATAS */
+
+.history-event h2 {
+    display: none;
+}
+
+.history-event p {
+    max-width: 100%;
+    margin: 0;
+    color: #171717;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(14px, 1.7vw, 17px);
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+/* DESTAQUE DE 06.12.25 */
+
+.featured-event {
+    background: #ffe8fe;
+    border: 1px solid #dba5e6;
+    padding: 9px;
+}
+
+.featured-event .history-heart {
+    background: #8f172e;
+    width: 72px;
+    height: 65px;
+    font-size: 13px;
+}
+
+.featured-event p {
+    color: #000000;
+    font-weight: 700;
+}
+
+/* MENSAGEM FINAL */
+
+.history-ending {
+    position: absolute;
+    bottom: 20px;
+    left: 7%;
+    width: 86%;
+    text-align: center;
+    padding: 10px;
+    background: #e8d9ef;
+    border-top: 1px solid #d6a1db;
+    border-bottom: 1px solid #d9a1db;
+    z-index: 3;
+}
+
+.history-ending span {
+    color: #a82eb5;
+    font-size: 17px;
+}
+
+.history-ending h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 21px;
+    font-weight: 400;
+    color: #711d77;
+    margin: 4px 0;
+}
+
+.history-ending p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    line-height: 1.3;
+    color: #171717;
+}
+
+/* DECORAÇÃO INFERIOR */
+
+.history-bottom-decoration {
+    display: none;
+}
+
+/* PÁGINA COM MENSAGEM FINAL */
+
+.history-page:has(.history-ending) .history-layout {
+    height: calc(100% - 145px);
+}
+
+/* CELULAR */
+
+@media (max-width: 600px) {
+
+    .history-page {
+        padding: 15px 8px;
+    }
+
+    .history-title {
+        font-size: 21px;
+        margin-bottom: 12px;
+    }
+
+    .history-layout {
+        height: calc(100% - 30px);
+    }
+
+    .history-page:has(.history-ending) .history-layout {
+        height: calc(100% - 125px);
+    }
+
+    .history-event {
+        width: 43%;
+        padding: 3px;
+    }
+
+    .history-event:nth-of-type(odd) {
+        margin-right: 55%;
+    }
+
+    .history-event:nth-of-type(even) {
+        margin-left: 55%;
+    }
+
+    .history-heart {
+        width: 53px;
+        height: 48px;
+        font-size: 9px;
+    }
+
+    .history-event:nth-of-type(odd) .history-heart {
+        right: -59px;
+    }
+
+    .history-event:nth-of-type(even) .history-heart {
+        left: -59px;
+    }
+
+    .history-event p {
+        font-size: 12px;
+        line-height: 1.15;
+    }
+
+    .featured-event .history-heart {
+        width: 58px;
+        height: 53px;
+        font-size: 10px;
+    }
+
+    .history-ending {
+        bottom: 12px;
+        padding: 6px;
+    }
+
+    .history-ending h2 {
+        font-size: 17px;
+    }
+
+    .history-ending p {
+        font-size: 12px;
+    }
+}
+/* DATAS MAIORES DENTRO DOS CORAÇÕES */
+.history-heart span {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* TEXTOS DOS MARCOS MENORES */
+.history-event p {
+    font-size: 13px;
+    line-height: 1.4;
+}
+/* =====================================
+   MOLDURA VINTAGE DAS PÁGINAS
+===================================== */
+
+.history-page {
+    position: relative;
+    box-sizing: border-box;
+    border: 2px solid #80608f;
+    outline: 1px solid #c5afd0;
+    outline-offset: -8px;
+    background: #fff;
+    padding: 28px;
+}
+
+/* Cantinhos internos da moldura */
+.history-page::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(128, 96, 143, 0.35);
+    pointer-events: none;
+}
+
+/* Textos mais delicados */
+.history-event p,
+.history-ending p {
+    color: #a83b4c;
+    font-weight: 400;
+}
+
+/* Título */
+.history-title {
+    color: #a83b4c;
+    font-weight: 400;
+}
+
+/* Datas */
+.history-heart span {
+    font-weight: 500;
+}
+
+/* Títulos dos eventos */
+.history-event h2,
+.history-ending h2 {
+    color: #a83b4c;
+    font-weight: 400;
+}
+
+/* Moldura da data especial */
+.featured-event .history-heart {
+    box-shadow: 0 0 0 3px rgba(128, 96, 143, 0.18);
+}
+
+/* =====================================
+   TÍTULO — NOSSOS MARCOS IMPORTANTES
+===================================== */
+
+.first-history-page .history-title {
+    color: #745080;
+    font-family: "Playfair Display", serif;
+    font-size: 25px;
+    font-weight: 400;
+    letter-spacing: 1.5px;
+    text-align: center;
+
+    text-shadow:
+        2px 2px 5px rgba(128, 96, 143, 0.25);
+
+    background: linear-gradient(
+        to bottom,
+        rgba(197, 175, 208, 0.18),
+        rgba(255, 255, 255, 0)
+    );
+
+    padding: 12px 8px;
+    border-bottom: 1px solid #c5afd0;
+    margin-bottom: 18px;
+}
+
+/* =====================================
+   TEXTOS PRETOS E DELICADOS
+===================================== */
+
+.history-event p,
+.history-ending p {
+    color: #252025;
+    font-weight: 400;
+}
+
+.history-event h2,
+.history-ending h2 {
+    color: #745080;
+    font-weight: 400;
+}
+
+/* Datas continuam brancas nos corações */
+.history-heart span {
+    color: #fff;
+    font-weight: 500;
+}
+
+
+
+.calendar-memory-page {
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    box-sizing: border-box;
+    padding: 35px 25px;
+    background: #fff;
+    color: #211b1b;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: "Cormorant Garamond", serif;
+    border: 1px solid #eee5e5;
+}
+
+.calendar-top-text {
+    color: #8b2525;
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    font-size: 14px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.calendar-memory-page h1 {
+    color: #801b1b;
+    font-family: "Playfair Display", serif;
+    font-size: 36px;
+    font-weight: 400;
+    margin: 0;
+}
+
+.calendar-year {
+    color: #927c7c;
+    font-size: 17px;
+    margin: 0 0 25px;
+    letter-spacing: 4px;
+}
+
+.calendar-date {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.calendar-date strong {
+    font-family: Arial, sans-serif;
+    font-size: 75px;
+    font-weight: 400;
+    color: #111;
+}
+
+.calendar-date span {
+    border-left: 1px solid #aaa;
+    padding-left: 12px;
+    color: #777;
+    font-size: 17px;
+}
+
+.calendar-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    row-gap: 17px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    color: #777;
+}
+
+.calendar-grid span {
+    min-height: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom: 1px solid #e8e0e0;
+}
+
+.calendar-grid span:nth-child(-n+7) {
+    font-size: 10px;
+    color: #8d7777;
+    border-bottom: 1px solid #b9aaaa;
+}
+
+.calendar-grid .selected-day {
+    background: #70477d;
+    color: white;
+    border-radius: 50%;
+    width: 27px;
+    height: 27px;
+    justify-self: center;
+    font-weight: bold;
+}
+
+.calendar-footer {
+    color: #70477d;
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    font-size: 14px;
+    text-align: center;
+    margin-top: 35px;
+}
+
+
+/* =====================================
+   PÁGINA YOU ARE MY HOME
+===================================== */
+
+.home-memory-page {
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    box-sizing: border-box;
+    background: #70477d;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 25px 18px;
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+
+.home-title {
+    width: 100%;
+    text-align: left;
+    padding-left: 15px;
+    font-size: 30px;
+    margin-bottom: 18px;
+}
+
+.home-illustration {
+    position: relative;
+    width: 100%;
+    max-width: 270px;
+}
+
+.home-shape {
+    display: block;
+    width: 100%;
+}
+
+.home-photo {
+    position: absolute;
+    width: 48%;
+    height: 75px;
+    object-fit: cover;
+    top: 57%;
+    left: 26%;
+    border: 3px solid #fff0cf;
+}
+
+.home-caption {
+    margin-top: 12px;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.home-caption strong {
+    color: #f5d78a;
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+}
+
+.home-message {
+    max-width: 230px;
+    color: #f8e6df;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 15px;
+    margin-top: 18px;
+    line-height: 1.4;
+}
+
+
+/* =====================================
+   SCRAPBOOK — YOU + ME = US
+===================================== */
+
+.scrapbook-page {
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    box-sizing: border-box;
+    position: relative;
+    overflow: hidden;
+
+    background-color: #78528c;
+    background-image: repeating-linear-gradient(
+        90deg,
+        #4d2865 0px,
+        #4d2865 5px,
+        #825b99 5px,
+        #825b99 10px,
+        #b18abf 10px,
+        #b18abf 12px,
+        #825b99 12px,
+        #825b99 17px
+    );
+
+    border: 1px solid #5d3974;
+}
+
+/* PÁGINA ESQUERDA */
+
+.scrapbook-left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 30px 25px;
+}
+
+/* FOTOS POLAROID */
+
+.polaroid {
+    width: 125px;
+    padding: 9px 9px 7px;
+    background: #fffaf4;
+    box-shadow: 3px 5px 12px rgba(25, 10, 35, 0.35);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    transform: rotate(-5deg);
+    z-index: 2;
+}
+
+.polaroid img {
+    width: 100%;
+    height: 115px;
+    object-fit: cover;
+}
+
+.polaroid span {
+    color: #55405d;
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    font-size: 13px;
+    text-align: center;
+}
+
+.polaroid-two {
+    align-self: flex-end;
+    transform: rotate(4deg);
+    margin-top: 8px;
+}
+
+/* SÍMBOLOS ENTRE AS FOTOS */
+
+.scrapbook-symbol {
+    position: absolute;
+    top: 43%;
+    right: 18%;
+    color: #24132d;
+    font-family: Arial, sans-serif;
+    font-size: 55px;
+    font-weight: 400;
+}
+
+.scrapbook-equals {
+    position: absolute;
+    top: 47%;
+    left: 45%;
+    color: #24132d;
+    font-family: Arial, sans-serif;
+    font-size: 48px;
+    font-weight: 400;
+}
+
+/* PÁGINA DIREITA */
+
+.scrapbook-right {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+/* MOLDURA RENDADA EM FORMATO DE CORAÇÃO */
+
+.heart-lace {
+    width: 205px;
+    height: 190px;
+    background-color: #f3e8f2;
+    background-image: radial-gradient(
+        circle,
+        #b99bc2 1.5px,
+        transparent 2px
+    );
+    background-size: 9px 9px;
+
+    clip-path: polygon(
+        50% 95%,
+        5% 53%,
+        0 34%,
+        7% 15%,
+        23% 4%,
+        39% 7%,
+        50% 21%,
+        61% 7%,
+        77% 4%,
+        93% 15%,
+        100% 34%,
+        95% 53%
+    );
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(2px 5px 5px rgba(20, 5, 30, 0.3));
+}
+
+/* FOTO EM CORAÇÃO */
+
+.heart-photo {
+    width: 175px;
+    height: 160px;
+    overflow: hidden;
+
+    clip-path: polygon(
+        50% 95%,
+        5% 53%,
+        0 34%,
+        7% 15%,
+        23% 4%,
+        39% 7%,
+        50% 21%,
+        61% 7%,
+        77% 4%,
+        93% 15%,
+        100% 34%,
+        95% 53%
+    );
+}
+
+.heart-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* PALAVRA US */
+
+.scrapbook-us {
+    margin-top: 24px;
+    color: #fff4ff;
+    font-family: "Playfair Display", serif;
+    font-size: 48px;
+    font-style: italic;
+    font-weight: 400;
+    text-shadow: 2px 3px 5px rgba(30, 10, 40, 0.4);
+}
+
+
+/* SINAL DE IGUAL ACIMA DA FOTO */
+
+.scrapbook-right .scrapbook-equals {
+    position: static;
+    font-size: 58px;
+    color: #24132d;
+    margin-bottom: 18px;
+    line-height: 1;
+}
+
+/* ORGANIZAÇÃO DA PÁGINA DIREITA */
+
+.scrapbook-right {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+
+/* SINAL DE MAIS NO CENTRO ENTRE AS FOTOS */
+.scrapbook-left .scrapbook-symbol {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    right: auto;
+    transform: translate(-50%, -50%);
+    font-size: 55px;
+    color: #24132d;
+    z-index: 5;
+}
+
+/* ESCONDER O TEXTO DA FOTO QUE NÃO CARREGOU */
+.heart-photo img {
+    color: transparent;
+    font-size: 0;
+}
+
+/* US — MAIOR, BRANCO E ELEGANTE */
+.scrapbook-right .scrapbook-us {
+    color: #ffffff !important;
+    font-family: "Playfair Display", serif;
+    font-size: 76px;
+    font-weight: 400;
+    font-style: italic;
+    letter-spacing: 3px;
+    margin-top: 22px;
+    text-shadow: 3px 6px 10px rgb(255, 255, 255);
+}
+
+
+/* =====================================
+   PÁGINA 1 — THE SONGS THAT REMIND ME
+===================================== */
+
+.songs-memory-page {
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+    background: #f5eff8;
+    display: flex;
+    flex-direction: column;
+    color: #382346;
+    font-family: Arial, sans-serif;
+}
+
+/* CABEÇALHO */
+
+.songs-heading {
+    position: relative;
+    text-align: center;
+    padding: 22px 10px 12px;
+    background: #eee2f3;
+    color: #55336c;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.songs-heading span {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.songs-heading strong {
+    background: #68447d;
+    color: white;
+    padding: 5px 12px;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.songs-star {
+    position: absolute;
+    right: 17px;
+    top: 25px;
+    font-size: 35px;
+    color: #9874ae;
+}
+
+/* DISCO DE VINIL */
+
+.vinyl-area {
+    height: 235px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #d9c5e5;
+    overflow: hidden;
+}
+
+.vinyl-record {
+    width: 205px;
+    height: 205px;
+    border-radius: 50%;
+    background:
+        repeating-radial-gradient(
+            circle,
+            #211a29 0px,
+            #211a29 3px,
+            #34283d 4px,
+            #211a29 6px
+        );
+    box-shadow: 0 5px 12px rgba(35, 20, 45, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.vinyl-center {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: #88639d;
+    border: 5px solid #c4a9d1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 28px;
+}
+
+.vinyl-photo {
+    position: absolute;
+    width: 38px;
+    height: 38px;
+    object-fit: cover;
+    border: 3px solid #f8f1fa;
+    box-shadow: 0 2px 6px rgba(0,0,0,.3);
+}
+
+.vinyl-photo-one {
+    top: 22px;
+    left: 17%;
+}
+
+.vinyl-photo-two {
+    top: 40px;
+    right: 17%;
+}
+
+.vinyl-photo-three {
+    bottom: 20px;
+    left: 12%;
+}
+
+.vinyl-photo-four {
+    bottom: 15px;
+    right: 12%;
+}
+
+.vinyl-photo-five {
+    top: 10px;
+    left: 47%;
+}
+
+/* LISTA DE MÚSICAS */
+
+.songs-list {
+    flex: 1;
+    padding: 12px 15px;
+    background: linear-gradient(
+        to bottom,
+        #eee8f7,
+        #e1d5ef
+    );
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+}
+
+.songs-list p {
+    margin: 0;
+    padding: 7px 5px;
+    border-bottom: 1px solid rgba(104, 68, 125, 0.22);
+    color: #4e3561;
+    font-size: 10px;
+    letter-spacing: .3px;
+}
+
+.songs-list p span {
+    color: #9874ae;
+    font-weight: bold;
+    margin-right: 8px;
+}
+
+
+/* =====================================
+   LOVE YOU SO MUCH — COLAGEM ORGANIZADA
+===================================== */
+
+.love-collage-page {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    overflow: hidden;
+    box-sizing: border-box;
+    background: #f7f3f8;
+    font-family: Arial, sans-serif;
+}
+
+/* PALAVRAS GRANDES */
+
+.collage-word {
+    position: absolute;
+    z-index: 1;
+    color: #56336e;
+    font-family: Arial, sans-serif;
+    font-size: 53px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+/* LOVE — FOTO NO MEIO */
+
+.collage-word.love {
+    top: 29%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 58px;
+}
+
+/* YOU */
+
+.collage-word.you {
+    top: 51%;
+    left: 5%;
+    font-size: 53px;
+}
+
+/* SO */
+
+.collage-word.so {
+    top: 69%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 58px;
+}
+
+/* MUCH */
+
+.collage-word.much {
+    top: 86%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 46px;
+}
+
+/* =====================================
+   FOTOS POLAROID
+===================================== */
+
+.collage-photo {
+    position: absolute;
+    z-index: 3;
+    margin: 0;
+    padding: 5px 5px 22px;
+    box-sizing: border-box;
+    background: #fff;
+    border: 1px solid #c5b2d0;
+    box-shadow: 2px 4px 9px rgba(45, 25, 60, 0.2);
+    text-align: center;
+}
+
+.collage-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.collage-photo figcaption {
+    position: absolute;
+    bottom: 4px;
+    left: 0;
+    width: 100%;
+    color: #44314e;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+/* FOTO 01 — SUPERIOR ESQUERDA */
+
+.photo-one {
+    width: 105px;
+    height: 105px;
+    top: 7%;
+    left: 12%;
+    transform: rotate(-1deg);
+}
+
+/* FOTO 02 — SOBRE LOVE */
+
+.photo-two {
+    width: 112px;
+    height: 125px;
+    top: 25%;
+    left: 50%;
+    transform: translateX(-50%) rotate(1deg);
+}
+
+/* FOTO 03 — SOBRE YOU */
+
+.photo-three {
+    width: 112px;
+    height: 105px;
+    top: 47%;
+    left: 42%;
+    transform: rotate(-1deg);
+}
+
+/* FOTO 04 — SOBRE SO */
+
+.photo-four {
+    width: 112px;
+    height: 120px;
+    top: 64%;
+    left: 53%;
+    transform: translateX(-50%) rotate(1deg);
+}
+
+/* FOTO 05 — SOBRE MUCH */
+
+.photo-five {
+    width: 145px;
+    height: 105px;
+    bottom: 2%;
+    left: 50%;
+    transform: translateX(-50%) rotate(-1deg);
+}
+
+/* =====================================
+   BOLINHAS DECORATIVAS
+===================================== */
+
+.collage-dots i {
+    position: absolute;
+    z-index: 0;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #76528c;
+}
+
+.collage-dots i:nth-child(even) {
+    background: #c2a9d0;
+}
+
+.collage-dots i:nth-child(1) {
+    top: 4%;
+    left: 28%;
+}
+
+.collage-dots i:nth-child(2) {
+    top: 12%;
+    right: 15%;
+}
+
+.collage-dots i:nth-child(3) {
+    top: 38%;
+    left: 7%;
+}
+
+.collage-dots i:nth-child(4) {
+    top: 44%;
+    right: 8%;
+}
+
+.collage-dots i:nth-child(5) {
+    top: 61%;
+    left: 15%;
+}
+
+.collage-dots i:nth-child(6) {
+    top: 78%;
+    right: 15%;
+}
+
+.collage-dots i:nth-child(7) {
+    bottom: 5%;
+    left: 8%;
+}
+
+.collage-dots i:nth-child(8) {
+    bottom: 5%;
+    right: 8%;
+}
+
+.collage-dots i:nth-child(9) {
+    top: 19%;
+    left: 75%;
+}
+
+.collage-dots i:nth-child(10) {
+    bottom: 25%;
+    left: 18%;
+}
+
+
+/* DISCO DE VINIL GIRANDO CONTINUAMENTE */
+
+.vinyl-record {
+    animation: girarDisco 3s linear infinite !important;
+    transform-origin: center center;
+    will-change: transform;
+}
+
+@keyframes girarDisco {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* =====================================
+   MENSAGENS FAVORITAS
+===================================== */
+
+.favorite-messages-page {
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+    padding: 20px 17px 14px;
+    background: #f8f4f8;
+    color: #493451;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: "Cormorant Garamond", serif;
+}
+
+/* TÍTULO */
+
+.messages-heading {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 13px;
+}
+
+.messages-heading > p {
+    color: #9476a2;
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    font-size: 12px;
+    margin: 0 0 7px;
+}
+
+.messages-heading h1 {
+    color: #55366b;
+    font-family: "Playfair Display", serif;
+    font-weight: 400;
+    font-size: 25px;
+    line-height: 1.05;
+    margin: 0 0 7px;
+}
+
+.messages-heading > span {
+    font-size: 11px;
+    color: #907f96;
+    font-style: italic;
+}
+
+/* CELULAR */
+
+.phone-frame {
+    width: 82%;
+    max-width: 290px;
+    flex: 1;
+    min-height: 0;
+    background: #211d27;
+    border: 5px solid #211d27;
+    border-radius: 25px;
+    padding: 9px 8px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 7px 16px rgba(47, 28, 58, .25);
+}
+
+/* TOPO DO CELULAR */
+
+.phone-top {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 8px 8px;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+}
+
+/* CABEÇALHO DA CONVERSA */
+
+.chat-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    background: #45334f;
+    color: white;
+    border-radius: 10px 10px 0 0;
+}
+
+.chat-avatar {
+    width: 27px;
+    height: 27px;
+    border-radius: 50%;
+    background: #b99ac7;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.chat-header div:nth-child(2) {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-header strong {
+    font-size: 12px;
+    font-family: Arial, sans-serif;
+}
+
+.chat-header small {
+    color: #dfcde6;
+    font-size: 9px;
+}
+
+.chat-header > span {
+    color: #e8d5ef;
+}
+
+/* MENSAGENS */
+
+.chat-messages {
+    flex: 1;
+    min-height: 0;
+    padding: 10px 7px;
+    background: #eee8f2;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    overflow: hidden;
+}
+
+.chat-date {
+    align-self: center;
+    background: #ded2e5;
+    color: #755c80;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 9px;
+    margin-bottom: 4px;
+}
+
+.chat-bubble {
+    max-width: 82%;
+    padding: 8px 9px 5px;
+    border-radius: 11px;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    line-height: 1.4;
+    color: #403448;
+    box-shadow: 0 1px 2px rgba(0,0,0,.08);
+}
+
+.chat-bubble small {
+    display: block;
+    text-align: right;
+    font-size: 8px;
+    color: #887891;
+    margin-top: 3px;
+}
+
+.chat-bubble.received {
+    align-self: flex-start;
+    background: #fff;
+    border-bottom-left-radius: 3px;
+}
+
+.chat-bubble.sent {
+    align-self: flex-end;
+    background: #d6c0e2;
+    border-bottom-right-radius: 3px;
+}
+
+/* CAMPO DE DIGITAÇÃO */
+
+.chat-input {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 5px 3px;
+    background: #eee8f2;
+    color: #8b7397;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+}
+
+.chat-input div {
+    flex: 1;
+    background: white;
+    border-radius: 15px;
+    padding: 6px 10px;
+    color: #a99cad;
+    font-size: 9px;
+}
+
+/* FRASE FINAL */
+
+.messages-footer {
+    text-align: center;
+    margin-top: 10px;
+}
+
+.messages-footer span {
+    color: #8b649b;
+    font-size: 16px;
+}
+
+.messages-footer p {
+    color: #654b71;
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    font-size: 12px;
+    margin: 3px 0 0;
+}
+
+
+/* =====================================
+   CELULAR MAIS REALISTA
+===================================== */
+
+.phone-frame {
+    position: relative;
+    width: 85%;
+    max-width: 290px;
+    flex: 1;
+    min-height: 0;
+    background: #211d27;
+    border: 6px solid #211d27;
+    border-radius: 30px;
+    padding: 15px 8px 9px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    box-shadow:
+        0 8px 18px rgba(35, 20, 45, .25),
+        inset 0 0 0 1px #665a6c;
+}
+
+/* CÂMERA / ILHA SUPERIOR */
+
+.phone-frame::before {
+    content: "";
+    position: absolute;
+    width: 65px;
+    height: 13px;
+    border-radius: 12px;
+    background: #100e14;
+    top: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+}
+
+/* BARRA SUPERIOR */
+
+.phone-top {
+    display: flex;
+    justify-content: space-between;
+    padding: 1px 9px 9px;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+}
+
+/* CABEÇALHO */
+
+.chat-header {
+    min-height: 43px;
+    background: #45334f;
+    border-radius: 8px 8px 0 0;
+    padding: 7px 9px;
+    box-sizing: border-box;
+}
+
+/* CONVERSA */
+
+.chat-messages {
+    flex: 1;
+    min-height: 0;
+    padding: 12px 7px;
+    background-color: #eee8f2;
+    background-image: radial-gradient(#d9cde0 0.6px, transparent 0.6px);
+    background-size: 8px 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    gap: 7px;
+    overflow: hidden;
+}
+
+/* SEIS BALÕES PARA AS FOTOS */
+
+.message-photo-slot {
+    height: 48px;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    background: #fff;
+    border: 1px solid #e1d8e6;
+    border-radius: 11px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* OUTRA PESSOA — ESQUERDA */
+
+.message-photo-slot.received {
+    width: 78%;
+    align-self: flex-start;
+    border-bottom-left-radius: 3px;
+}
+
+/* VOCÊ — DIREITA */
+
+.message-photo-slot.sent {
+    width: 78%;
+    align-self: flex-end;
+    background: #dfcce9;
+    border-color: #d2bbdf;
+    border-bottom-right-radius: 3px;
+}
+
+/* CAMPO DE DIGITAÇÃO */
+
+.chat-input {
+    min-height: 37px;
+    background: #eee8f2;
+    border-radius: 0 0 8px 8px;
+    padding: 6px;
+}
+
+/* TÍTULO */
+
+.messages-heading > p {
+    display: none;
+}
+
+.messages-heading h1 {
+    margin-top: 4px;
+}
+
+
+/* =====================================
+   CONVERSA COM ROLAGEM VERTICAL
+===================================== */
+
+.chat-messages {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto !important;
+    overflow-x: hidden;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+
+    gap: 12px;
+    padding: 12px 8px;
+
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: #b99ac7 #eee8f2;
+}
+
+/* NÃO DEIXAR OS BALÕES ESMAGAREM */
+
+.chat-bubble {
+    flex-shrink: 0;
+    min-height: fit-content;
+}
+
+.chat-date {
+    flex-shrink: 0;
+}
+
+/* BARRINHA DE ROLAGEM ROXA */
+
+.chat-messages::-webkit-scrollbar {
+    width: 4px;
+}
+
+.chat-messages::-webkit-scrollbar-track {
+    background: #eee8f2;
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+    background: #b99ac7;
+    border-radius: 10px;
+}
+
+/* ÁREA DE MENSAGENS COM CARA DE CELULAR */
+
+.phone-frame {
+    overflow: hidden;
+}
+
+.chat-header,
+.phone-top,
+.chat-input {
+    flex-shrink: 0;
+}
+
+
+/* =====================================
+   YOU ARE MY HOME — FOTO GRANDE
+===================================== */
+
+.home-memory-page {
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    background: #70477d;
+    color: #fff;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 15px 12px;
+    text-align: center;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+}
+
+.home-title {
+    width: 100%;
+    text-align: left;
+    padding-left: 12px;
+    font-size: 30px;
+    margin-bottom: 8px;
+    flex-shrink: 0;
+}
+
+/* ÁREA DA IMAGEM */
+
+.home-illustration {
+    width: 100%;
+    height: 320px;
+    flex: 0 0 320px;
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* IMAGEM RETANGULAR */
+
+.home-photo {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+
+    position: static;
+    border: none;
+    box-shadow: none;
+    transform: none;
+}
+
+.home-caption {
+    width: 100%;
+    margin-top: 5px;
+    text-align: center;
+    font-size: 30px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.home-caption strong {
+    color: #f5d78a;
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+}
+
+.home-message {
+    max-width: 280px;
+    color: #f8e6df;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 15px;
+    margin: 10px auto 0;
+    line-height: 1.4;
+    flex-shrink: 0;
+}
+/* =====================================
+   YOU + ME = US — FOTO EM CORAÇÃO
+===================================== */
+
+.heart-lace {
+    width: 250px;
+    height: 230px;
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    filter: none !important;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.heart-photo {
+    width: 250px;
+    height: 230px;
+    overflow: hidden;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    clip-path: polygon(
+        50% 95%,
+        5% 53%,
+        0 34%,
+        7% 15%,
+        23% 4%,
+        39% 7%,
+        50% 21%,
+        61% 7%,
+        77% 4%,
+        93% 15%,
+        100% 34%,
+        95% 53%
+    );
+}
+
+.heart-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
